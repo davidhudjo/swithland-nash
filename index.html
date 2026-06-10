@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Swithland Nash | Analysis. Finance. Develop.</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--dark:#0A0E1A;--dark2:#111827;--gold:#C9A84C;--gold-light:#E8C97A;--white:#F5F5F0;--grey:#9CA3AF;--border:rgba(201,168,76,0.2)}
+html{scroll-behavior:smooth}
+body{background:var(--dark);color:var(--white);font-family:'Inter',sans-serif}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:24px 48px;display:flex;justify-content:space-between;align-items:center;background:rgba(10,14,26,0.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+.nav-logo{font-family:'Playfair Display',serif;font-size:20px;letter-spacing:3px}
+.nav-tagline{font-size:11px;letter-spacing:2px;color:var(--gold);text-transform:uppercase;margin-top:4px}
+.nav-links{display:flex;gap:32px}
+.nav-links a{color:var(--grey);text-decoration:none;font-size:12px;letter-spacing:1px;text-transform:uppercase;transition:color 0.3s}
+.nav-links a:hover{color:var(--gold)}
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:120px 48px 80px;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background:radial-gradient(ellipse at 50% 50%,rgba(201,168,76,0.06) 0%,transparent 70%)}
+.hero-content{max-width:900px;position:relative;z-index:1}
+.hero-eyebrow{font-size:11px;letter-spacing:4px;color:var(--gold);text-transform:uppercase;margin-bottom:32px}
+.hero-title{font-family:'Playfair Display',serif;font-size:clamp(42px,6vw,72px);line-height:1.1;margin-bottom:40px}
+.hero-title em{font-style:italic;color:var(--gold)}
+.hero-quote{font-size:17px;line-height:1.9;color:var(--grey);max-width:720px;margin:0 auto 48px;padding:32px;border-left:2px solid var(--gold);text-align:left}
+.hero-quote strong{color:var(--white)}
+.hero-cta{display:inline-block;padding:16px 40px;background:transparent;border:1px solid var(--gold);color:var(--gold);text-decoration:none;font-size:12px;letter-spacing:3px;text-transform:uppercase;transition:all 0.3s}
+.hero-cta:hover{background:var(--gold);color:var(--dark)}
+section{padding:100px 48px;max-width:1200px;margin:0 auto}
+.section-label{font-size:11px;letter-spacing:4px;color:var(--gold);text-transform:uppercase;margin-bottom:16px}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(32px,4vw,48px);margin-bottom:24px}
+.section-divider{width:60px;height:1px;background:var(--gold);margin-bottom:48px}
+.philosophy-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.philosophy-text p{font-size:16px;line-height:1.9;color:var(--grey);margin-bottom:24px}
+.philosophy-text p strong{color:var(--white)}
+.philosophy-stats{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.stat-card{padding:32px;border:1px solid var(--border)}
+.stat-number{font-family:'Playfair Display',serif;font-size:48px;color:var(--gold);margin-bottom:8px}
+.stat-label{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--grey)}
+.team-section{background:var(--dark2);padding:100px 0}
+.team-inner{max-width:1200px;margin:0 auto;padding:0 48px}
+.team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.team-card{border:1px solid var(--border);padding:40px 32px;transition:border-color 0.3s}
+.team-card:hover{border-color:var(--gold)}
+.team-name{font-family:'Playfair Display',serif;font-size:22px;margin-bottom:8px}
+.team-role{font-size:11px;letter-spacing:2px;color:var(--gold);text-transform:uppercase;margin-bottom:24px}grey);margin-top:8px}
+.traffic-lights{display:flex;gap:24px;flex-wrap:wrap}
+.light-card{display:flex;align-items:flex-start;gap:16px;padding:24px;border:1px solid var(--border);flex:1;min-width:200px}
+.light-dot{width:20px;height:20px;border-radius:50%;flex-shrink:0;margin-top:3px}
+.light-green{background:#22C55E;box-shadow:0 0 12px rgba(34,197,94,0.5)}
+.light-amber{background:#F59E0B;box-shadow:0 0 12px rgba(245,158,11,0.5)}
+.light-red{background:#EF4444;box-shadow:0 0 12px rgba(239,68,68,0.5)}
+.light-info h4{font-size:14px;font-weight:600;margin-bottom:4px}
+.light-info p{font-size:13px;color:var(--grey)}
+.form-section{background:var(--dark2);padding:100px 48px}
+.form-inner{max-width:800px;margin:0 auto}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:24px}
+.form-group{display:flex;flex-direction:column;gap:8px}
+.form-group.full{grid-column:1/-1}
+label{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--gold)}
+input,select,textarea{background:rgba(255,255,255,0.05);border:1px solid var(--border);color:var(--white);padding:14px 16px;font-family:'Inter',sans-serif;font-size:14px;outline:none;transition:border-color 0.3s;width:100%}
+input:focus,select:focus,textarea:focus{border-color:var(--gold)}
+select option{background:var(--dark2)}
+textarea{min-height:120px;resize:vertical}
+.submit-btn{width:100%;padding:20px;background:var(--gold);color:var(--dark);border:none;font-family:'Inter',sans-serif;font-size:12px;letter-spacing:3px;text-transform:uppercase;font-weight:600;cursor:pointer;transition:background 0.3s;margin-top:8px}
+.submit-btn:hover{background:var(--gold-light)}
+.result-card{display:none;margin-top:40px;padding:48px;border:1px solid var(--border);text-align:center}
+.result-card.show{display:block}
+.result-light{font-size:56px;margin-bottom:8px}
+.result-score{font-family:'Playfair Display',serif;font-size:80px;margin-bottom:8px}
+.result-label{font-size:12px;letter-spacing:3px;text-transform:uppercase;margin-bottom:20px;font-weight:600}
+.result-message{font-size:15px;color:var(--grey);line-height:1.8;max-width:500px;margin:0 auto}
+footer{padding:48px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}
+.footer-logo{font-family:'Playfair Display',serif;font-size:18px;letter-spacing:3px}
+.footer-tagline{font-size:11px;letter-spacing:2px;color:var(--gold);text-transform:uppercase;margin-top:4px}
+@media(max-width:768px){
+nav{padding:20px 24px}
+.nav-links{display:none}
+section{padding:64px 24px}
+.hero{padding:100px 24px 64px}
+.philosophy-grid,.team-grid,.services-grid{grid-template-columns:1fr}
+.scoring-criteria{grid-template-columns:repeat(2,1fr)}
+.form-grid{grid-template-columns:1fr}
+.form-section{padding:64px 24px}
+footer{flex-direction:column;gap:24px;text-align:center}
+.team-inner{padding:0 24px}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div>
+    <div class="nav-logo">SWITHLAND NASH</div>
+    <div class="nav-tagline">Analysis &middot; Finance &middot; Develop</div>
+  </div><div class="nav-links">
+    <a href="#philosophy">Philosophy</a>
+    <a href="#team">Team</a>
+    <a href="#approach">Approach</a>
+    <a href="#submit">Submit Opportunity</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="hero-content">
+    <div class="hero-eyebrow">Private Capital &middot; Community First</div>
+    <h1 class="hero-title">Capital that builds.<br><em>Not extracts.</em></h1>
+    <div class="hero-quote">
+      <strong>Vanguard proved you could run an asset management company without extracting from investors.</strong><br><br>
+      Swithland Nash proves you can deploy capital into businesses and communities without extracting from them.
+    </div>
+    <a href="#submit" class="hero-cta">Submit an Opportunity</a>
+  </div>
+</div>
+
+<section id="philosophy">
+  <div class="section-label">Our Philosophy</div>
+  <h2 class="section-title">A different kind of capital</h2>
+  <div class="section-divider"></div>
+  <div class="philosophy-grid">
+    <div class="philosophy-text">
+      <p>Small businesses operate permanently on the back foot. If they want to grow, they need property. If they want property, they need debt. <strong>Debt is expensive, rigid, and extracts value from the community rather than compounding inside it.</strong></p>
+      <p>Swithland Nash was founded on a single belief: the right capital, deployed with the right structure, into the right hands &mdash; builds places rather than strips them.</p>
+      <p>We back <strong>exceptional everyday people</strong>. Founders who serve their communities. Businesses with real fundamentals. Places worth protecting.</p>
+    </div>
+    <div class="philosophy-stats">
+      <div class="stat-card">
+        <div class="stat-number">25%</div>
+        <div class="stat-label">Minimum founder equity retained</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">3&times;</div>
+        <div class="stat-label">Capital compounding layers</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">100%</div>
+        <div class="stat-label">Community-aligned governance</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">0</div>
+        <div class="stat-label">Extractive exits</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="team-section" id="team">
+  <div class="team-inner">
+    <div class="section-label">The Partnership</div>
+    <h2 class="section-title">Who we are</h2>
+    <div class="section-divider"></div>
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="team-name">Richard</div>
+        <div class="team-role">Managing Partner &middot; Deal Structure &amp; Private Equity</div>
+        <div class="team-divider"></div>
+        <div class="team-bio">Richard brings 20+ years of private equity and structured finance experience across mid-market acquisitions, management buyouts, and growth capital. His background spans multiple sectors with a consistent focus on businesses with strong fundamentals and untapped operational potential. He leads deal origination, structuring, and execution at Swithland Nash.</div>
+      </div>
+      <div class="team-card">
+        <div class="team-name">Matt</div>
+        <div class="team-role">Partner &middot; Financial Analysis &amp; Portfolio</div>
+        <div class="team-divider"></div>
+        <div class="team-bio">Matt leads financial modelling, due diligence, and portfolio monitoring at Swithland Nash. With a background in corporate finance and transaction services, he brings rigorous analytical discipline to every opportunity &mdash; translating complex financials into clear investment decisions and ensuring portfolio companies perform against plan.</div>
+      </div>
+      <div class="team-card">
+        <div class="team-name">David Gamble</div>
+        <div class="team-role">Founding Partner &middot; Vision &amp; Origination</div>
+        <div class="team-divider"></div><div class="team-bio">David has spent two decades identifying opportunities where conventional capital has failed communities. Founder of Hudjo, the UK&rsquo;s first peer-to-peer secure cycle parking platform, he brings an instinct for businesses that solve real problems at street level. His approach: find the exceptional everyday person, back them with the right structure, and remove the barriers that conventional finance creates.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section id="approach">
+  <div class="section-label">What We Do</div>
+  <h2 class="section-title">Analysis. Finance. Develop.</h2>
+  <div class="section-divider"></div>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-number">01</div>
+      <div class="service-name">Analysis</div>
+      <div class="service-desc">Every opportunity is assessed against our five-dimension scoring framework. We move quickly, communicate clearly, and give founders a definitive answer. If we pass, we tell you why.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-number">02</div>
+      <div class="service-name">Finance</div>
+      <div class="service-desc">We structure capital to strengthen businesses, not burden them. Our model redirects what would flow to mortgage interest into business growth, property maintenance, and long-term market compounding.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-number">03</div>
+      <div class="service-name">Develop</div>
+      <div class="service-desc">We don&rsquo;t exit. We develop. Portfolio companies receive ongoing operational support, governance frameworks that protect founder control, and access to a network built on shared values.</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="section-label">Our Framework</div>
+  <h2 class="section-title">How we score opportunities</h2>
+  <div class="section-divider"></div>
+  <p class="scoring-intro">Every opportunity submitted to Swithland Nash is scored across five dimensions. We score, we respond, we move. No committees. No delays.</p>
+  <div class="scoring-criteria">
+    <div class="criteria-card"><div class="criteria-weight">25%</div><div class="criteria-name">Market Opportunity</div></div>
+    <div class="criteria-card"><div class="criteria-weight">25%</div><div class="criteria-name">Management Quality</div></div>
+    <div class="criteria-card"><div class="criteria-weight">20%</div><div class="criteria-name">Financial Fundamentals</div></div>
+    <div class="criteria-card"><div class="criteria-weight">15%</div><div class="criteria-name">Community Impact</div></div>
+    <div class="criteria-card"><div class="criteria-weight">15%</div><div class="criteria-name">Return Profile</div></div>
+  </div>
+  <div class="traffic-lights">
+    <div class="light-card">
+      <div class="light-dot light-green"></div>
+      <div class="light-info"><h4>Green &mdash; Proceed</h4><p>Score 65+. Full due diligence. Expect contact within 48 hours.</p></div>
+    </div>
+    <div class="light-card">
+      <div class="light-dot light-amber"></div>
+      <div class="light-info"><h4>Amber &mdash; More Information</h4><p>Score 40&ndash;64. Strong potential. We request additional information.</p></div>
+    </div>
+    <div class="light-card"><div class="light-dot light-red"></div>
+      <div class="light-info"><h4>Red &mdash; Pass</h4><p>Score below 40. Not the right fit at this stage. We&rsquo;ll tell you why.</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="form-section" id="submit">
+  <div class="form-inner">
+    <div class="section-label">Submit an Opportunity</div>
+    <h2 class="section-title">Get your preliminary score</h2>
+    <div class="section-divider"></div>
+    <form id="scoreForm">
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="bizName">Business Name</label>
+          <input type="text" id="bizName" placeholder="Company name" required>
+        </div><div class="form-group">
+          <label for="sector">Sector</label>
+          <select id="sector" required>
+            <option value="">Select sector</option>
+            <option value="hospitality">Hospitality &amp; Food</option>
+            <option value="retail">Retail &amp; Consumer</option>
+            <option value="property">Property &amp; Real Estate</option>
+            <option value="manufacturing">Manufacturing &amp; Industry</option>
+            <option value="technology">Technology</option>
+            <option value="healthcare">Healthcare &amp; Wellbeing</option>
+            <option value="community">Community &amp; Social</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="revenue">Annual Revenue (&pound;)</label>
+          <input type="number" id="revenue" placeholder="e.g. 500000" required min="0">
+        </div>
+        <div class="form-group">
+          <label for="ebitda">EBITDA (&pound;)</label>
+          <input type="number" id="ebitda" placeholder="e.g. 100000" required>
+        </div>
+        <div class="form-group">
+          <label for="capital">Capital Required (&pound;)</label>
+          <input type="number" id="capital" placeholder="e.g. 250000" required min="0">
+        </div>
+        <div class="form-group">
+          <label for="property">Property Involved?</label>
+          <select id="property" required>
+            <option value="">Select</option>
+            <option value="yes">Yes &mdash; property is part of the deal</option>
+            <option value="no">No &mdash; business only</option>
+          </select>
+        </div>
+        <div class="form-group full">
+          <label for="description">Brief Description</label>
+          <textarea id="description" placeholder="What does the business do, what is the opportunity, and why now?" required></textarea>
+        </div>
+        <div class="form-group full">
+          <label for="contact">Your Email</label>
+          <input type="email" id="contact" placeholder="your@email.com" required>
+        </div>
+      </div>
+      <button type="submit" class="submit-btn">Get Preliminary Score</button>
+    </form>
+    <div class="result-card" id="resultCard">
+      <div class="result-light" id="resultLight"></div>
+      <div class="result-score" id="resultScore"></div>
+      <div class="result-label" id="resultLabel"></div>
+      <div class="result-message" id="resultMessage"></div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div>
+    <div class="footer-logo">SWITHLAND NASH</div>
+    <div class="footer-tagline">Analysis &middot; Finance &middot; Develop</div>
+  </div>
+  <div style="color:#9CA3AF;font-size:12px;text-align:right">
+    <div>Private Capital &middot; Community First</div>
+    <div style="margin-top:4px">&copy; 2026 Swithland Nash</div>
+  </div>
+</footer>
+
+<script>document.getElementById("scoreForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+  var revenue = parseFloat(document.getElementById("revenue").value) || 0;
+  var ebitda = parseFloat(document.getElementById("ebitda").value) || 0;
+  var capital = parseFloat(document.getElementById("capital").value) || 0;
+  var property = document.getElementById("property").value;
+  var sector = document.getElementById("sector").value;
+  var description = document.getElementById("description").value;
+  var score = 0;
+  var margin = revenue > 0 ? (ebitda / revenue) * 100 : 0;
+  if (margin >= 25) score += 30;
+  else if (margin >= 15) score += 20;
+  else if (margin >= 5) score += 10;
+  else score += 3;
+  if (revenue >= 1000000) score += 20;
+  else if (revenue >= 500000) score += 15;
+  else if (revenue >= 250000) score += 10;
+  else if (revenue >= 100000) score += 6;
+  else score += 2;
+  var ratio = revenue > 0 ? capital / revenue : 999;
+  if (ratio <= 0.3) score += 25;
+  else if (ratio <= 0.5) score += 20;
+  else if (ratio <= 1) score += 14;
+  else if (ratio <= 2) score += 8;
+  else score += 3;
+  if (property === "yes") score += 15;
+  else score += 5;
+  var sb = {"hospitality":10,"retail":8,"community":10,"manufacturing":9,"property":10,"healthcare":8,"technology":6,"other":5};
+  score += sb[sector] || 5;
+  var words = description.trim().split(/\s+/).length;
+  if (words >= 30) score += 3;
+  score = Math.min(100, Math.max(0, Math.round(score)));
+  var light, label, message, color;
+  if (score >= 65) {
+    light = "🟢"; label = "Green — Proceed to Due Diligence";
+    message = "This opportunity scores strongly against our criteria. A member of the Swithland Nash team will be in touch within 48 hours to discuss next steps.";
+    color = "#22C55E";
+  } else if (score >= 40) {
+    light = "🟡"; label = "Amber — Additional Information Required";
+    message = "There is potential here, but we need more information before proceeding. Expect an email from our team within 5 working days with specific questions.";
+    color = "#F59E0B";
+  } else {
+    light = "🔴"; label = "Red — Not the Right Fit at This Stage";
+    message = "Based on the information provided, this opportunity does not meet our current criteria. This does not reflect the quality of the business — it may simply not be the right fit for our model at this time.";
+    color = "#EF4444";
+  }
+  document.getElementById("resultLight").textContent = light;
+  document.getElementById("resultScore").textContent = score;
+  document.getElementById("resultScore").style.color = color;
+  document.getElementById("resultLabel").textContent = label;
+  document.getElementById("resultLabel").style.color = color;
+  document.getElementById("resultMessage").textContent = message;
+  var rc = document.getElementById("resultCard");
+  rc.classList.add("show");
+  rc.style.borderColor = color;
+  rc.scrollIntoView({behavior:"smooth",block:"center"});
+});
+</script>
+</body>
+</html>
